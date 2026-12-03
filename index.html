@@ -20,22 +20,29 @@
                 <span>CyberScope</span>
             </a>
 
-            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
-                <svg class="nav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-            </button>
-
             <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
                 <ul class="nav-list">
                     <li><a href="#home">Home</a></li>
                     <li><a href="#threats">Threats</a></li>
+                    <li><a href="#intel-feed">Feed</a></li>
                     <li><a href="#resources">Resources</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
+
+            <div class="header-controls">
+                <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">
+                    Switch to Dark Mode
+                </button>
+
+                <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+                    <svg class="nav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -51,8 +58,8 @@
                         beginner-friendly guides.
                     </p>
                     <div class="hero-actions">
-                        <a href="#threats" class="btn btn-primary">Explore Threats</a>
-                        <button type="button" class="btn btn-secondary" onclick="showMessage()">Learn Security</button>
+                        <button type="button" id="explore-threats-btn" class="btn btn-primary">Explore Threats</button>
+                        <button type="button" id="learn-security-btn" class="btn btn-secondary">Learn Security</button>
                     </div>
                 </div>
 
@@ -160,6 +167,31 @@
             </div>
         </section>
 
+        <section id="intel-feed" class="section feed-section">
+            <div class="container">
+                <div class="feed-header">
+                    <div class="section-header">
+                        <span class="section-tag">Live Headlines</span>
+                        <h2>Cyber Intelligence Feed</h2>
+                        <p>Latest public cybersecurity headlines from verified external sources to support awareness and learning.</p>
+                    </div>
+                    <button type="button" id="refresh-feed-btn" class="btn btn-refresh">Refresh Updates</button>
+                </div>
+
+                <p id="feed-status" class="feed-status" role="status" aria-live="polite">
+                    Loading latest cybersecurity headlines...
+                </p>
+
+                <div id="feed-grid" class="feed-grid" aria-label="Cybersecurity news headlines"></div>
+
+                <p class="feed-attribution">
+                    Headlines provided by
+                    <a href="https://www.chyp.ai" target="_blank" rel="noopener noreferrer">ORBIT by Cloudy_Day (chyp.ai)</a>.
+                    Full articles are hosted by their original publishers.
+                </p>
+            </div>
+        </section>
+
         <section id="resources" class="section awareness-section">
             <div class="container">
                 <div class="section-header">
@@ -190,20 +222,91 @@
         <section id="contact" class="section contact-section">
             <div class="container">
                 <div class="contact-card">
-                    <div class="contact-copy">
-                        <span class="section-tag section-tag-dark">Get in Touch</span>
-                        <h2>Contact Us</h2>
-                        <p>Have questions about CyberScope or ideas for new security awareness topics? Connect with our educational team.</p>
+                    <div class="contact-info">
+                        <div class="contact-copy">
+                            <span class="section-tag section-tag-dark">Get in Touch</span>
+                            <h2>Contact Us</h2>
+                            <p>Have questions about CyberScope or ideas for new security awareness topics? Fill out the form to validate your message details.</p>
+                        </div>
+                        <div class="contact-details">
+                            <div class="contact-row">
+                                <span class="contact-label">Email</span>
+                                <a href="mailto:hello@cyberscope.edu">hello@cyberscope.edu</a>
+                            </div>
+                            <div class="contact-row">
+                                <span class="contact-label">Platform Focus</span>
+                                <span>Educational Cybersecurity Awareness</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="contact-details">
-                        <div class="contact-row">
-                            <span class="contact-label">Email</span>
-                            <a href="mailto:hello@cyberscope.edu">hello@cyberscope.edu</a>
-                        </div>
-                        <div class="contact-row">
-                            <span class="contact-label">Platform Focus</span>
-                            <span>Educational Cybersecurity Awareness</span>
-                        </div>
+
+                    <div class="contact-form-panel">
+                        <form id="contact-form" class="contact-form" novalidate>
+                            <div class="form-group">
+                                <label for="contact-name">Full Name</label>
+                                <input
+                                    type="text"
+                                    id="contact-name"
+                                    name="name"
+                                    placeholder="Enter your full name"
+                                    autocomplete="name"
+                                    aria-describedby="name-error"
+                                    required
+                                >
+                                <p id="name-error" class="field-error" aria-live="polite"></p>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-email">Email Address</label>
+                                <input
+                                    type="email"
+                                    id="contact-email"
+                                    name="email"
+                                    placeholder="you@example.com"
+                                    autocomplete="email"
+                                    aria-describedby="email-error"
+                                    required
+                                >
+                                <p id="email-error" class="field-error" aria-live="polite"></p>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-subject">Subject</label>
+                                <select
+                                    id="contact-subject"
+                                    name="subject"
+                                    aria-describedby="subject-error"
+                                    required
+                                >
+                                    <option value="">Select a subject</option>
+                                    <option value="General Enquiry">General Enquiry</option>
+                                    <option value="Cybersecurity Awareness">Cybersecurity Awareness</option>
+                                    <option value="Technical Question">Technical Question</option>
+                                    <option value="Feedback">Feedback</option>
+                                </select>
+                                <p id="subject-error" class="field-error" aria-live="polite"></p>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="label-row">
+                                    <label for="contact-message">Message</label>
+                                    <span id="message-counter" class="char-counter" aria-live="polite">0 characters (min. 10)</span>
+                                </div>
+                                <textarea
+                                    id="contact-message"
+                                    name="message"
+                                    rows="4"
+                                    placeholder="Write your message here (at least 10 characters)..."
+                                    aria-describedby="message-counter message-error"
+                                    required
+                                ></textarea>
+                                <p id="message-error" class="field-error" aria-live="polite"></p>
+                            </div>
+
+                            <button type="submit" class="btn btn-submit">Send Message</button>
+
+                            <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+                        </form>
                     </div>
                 </div>
             </div>
