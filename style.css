@@ -12,3 +12,92 @@ h1 {
 p {
     color: #555;
 }
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto 60px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 1.25rem;
+    letter-spacing: 0.08em;
+    color: #14213d;
+}
+
+nav a {
+    color: #14213d;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 0 6px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.hero {
+    margin-bottom: 64px;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid #14213d;
+}
+
+.btn-primary {
+    background-color: #14213d;
+    color: #ffffff;
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    color: #14213d;
+}
+
+.threats h2 {
+    color: #14213d;
+    margin-bottom: 24px;
+}
+
+.threat-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 20px;
+}
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid #dce1e7;
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.card h3 {
+    color: #14213d;
+    margin-top: 0;
+}
