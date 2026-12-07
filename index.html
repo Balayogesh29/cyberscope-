@@ -4,187 +4,202 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CyberScope | Cybersecurity Intelligence</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header class="site-header">
-        <div class="container header-inner">
-            <a href="#home" class="brand">
-                <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                    <circle cx="12" cy="11" r="2.5"></circle>
-                </svg>
-                <span>CyberScope</span>
-            </a>
-
-            <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
-                <ul class="nav-list">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#threats">Threats</a></li>
-                    <li><a href="#intel-feed">Feed</a></li>
-                    <li><a href="#resources">Resources</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-
-            <div class="header-controls">
-                <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">
-                    Switch to Dark Mode
-                </button>
-
-                <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
-                    <svg class="nav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                        <line x1="3" y1="6" x2="21" y2="6"></line>
-                        <line x1="3" y1="12" x2="21" y2="12"></line>
-                        <line x1="3" y1="18" x2="21" y2="18"></line>
+    <header class="sticky-top site-header">
+        <nav class="navbar navbar-expand-md navbar-dark py-2" aria-label="Primary navigation">
+            <div class="container">
+                <a href="#home" class="navbar-brand brand d-inline-flex align-items-center gap-2 mb-0">
+                    <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <circle cx="12" cy="11" r="2.5"></circle>
                     </svg>
-                </button>
+                    <span>CyberScope</span>
+                </a>
+
+                <div class="header-controls d-flex align-items-center gap-2 order-md-2 ms-auto ms-md-3">
+                    <button type="button" id="theme-toggle" class="btn theme-toggle" aria-pressed="false">
+                        Switch to Dark Mode
+                    </button>
+
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primary-nav" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation menu">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                </div>
+
+                <div class="collapse navbar-collapse order-md-1" id="primary-nav">
+                    <ul class="navbar-nav ms-auto mb-2 mb-md-0 gap-md-1">
+                        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#threats">Threats</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#intel-feed">Feed</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#resources">Resources</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    </ul>
+                </div>
             </div>
-        </div>
+        </nav>
     </header>
 
     <main id="main-content">
-        <section id="home" class="hero">
-            <div class="container hero-grid">
-                <div class="hero-content">
-                    <p class="hero-tagline">See threats. Understand risks. Stay ahead.</p>
-                    <h1>Understand the Digital World</h1>
-                    <p class="hero-description">
-                        Explore cybersecurity threats, understand digital risks,
-                        and build practical online security awareness through clear,
-                        beginner-friendly guides.
-                    </p>
-                    <div class="hero-actions">
-                        <button type="button" id="explore-threats-btn" class="btn btn-primary">Explore Threats</button>
-                        <button type="button" id="learn-security-btn" class="btn btn-secondary">Learn Security</button>
+        <section id="home" class="hero py-5">
+            <div class="container py-lg-3">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-lg-7">
+                        <p class="hero-tagline mb-2">See threats. Understand risks. Stay ahead.</p>
+                        <h1 class="mb-3">Understand the Digital World</h1>
+                        <p class="hero-description mb-4">
+                            Explore cybersecurity threats, understand digital risks,
+                            and build practical online security awareness through clear,
+                            beginner-friendly guides.
+                        </p>
+                        <div class="hero-actions d-flex flex-wrap gap-3">
+                            <button type="button" id="explore-threats-btn" class="btn btn-primary px-4 py-2">Explore Threats</button>
+                            <button type="button" id="learn-security-btn" class="btn btn-secondary px-4 py-2">Learn Security</button>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <aside class="hero-panel p-4 rounded-4" aria-label="Learning modules overview">
+                            <p class="panel-label mb-3">CyberScope Learning Modules</p>
+                            <ul class="module-list list-unstyled mb-0 d-flex flex-column gap-3">
+                                <li>
+                                    <a href="#threats" class="module-item d-flex align-items-start gap-3">
+                                        <span class="module-index">01</span>
+                                        <div>
+                                            <strong>Phishing Defense</strong>
+                                            <span>Spot deceptive emails and links</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#threats" class="module-item d-flex align-items-start gap-3">
+                                        <span class="module-index">02</span>
+                                        <div>
+                                            <strong>Malware Awareness</strong>
+                                            <span>Understand harmful software</span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#threats" class="module-item d-flex align-items-start gap-3">
+                                        <span class="module-index">03</span>
+                                        <div>
+                                            <strong>Ransomware Resilience</strong>
+                                            <span>Protect data through safe habits</span>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </aside>
                     </div>
                 </div>
-
-                <aside class="hero-panel" aria-label="Learning modules overview">
-                    <p class="panel-label">CyberScope Learning Modules</p>
-                    <ul class="module-list">
-                        <li>
-                            <a href="#threats" class="module-item">
-                                <span class="module-index">01</span>
-                                <div>
-                                    <strong>Phishing Defense</strong>
-                                    <span>Spot deceptive emails and links</span>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#threats" class="module-item">
-                                <span class="module-index">02</span>
-                                <div>
-                                    <strong>Malware Awareness</strong>
-                                    <span>Understand harmful software</span>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#threats" class="module-item">
-                                <span class="module-index">03</span>
-                                <div>
-                                    <strong>Ransomware Resilience</strong>
-                                    <span>Protect data through safe habits</span>
-                                </div>
-                            </a>
-                        </li>
-                    </ul>
-                </aside>
             </div>
         </section>
 
-        <section id="threats" class="section threats-section">
-            <div class="container">
-                <div class="section-header">
+        <section id="threats" class="section threats-section py-5">
+            <div class="container py-lg-2">
+                <div class="section-header mb-4">
                     <span class="section-tag">Threat Guide</span>
-                    <h2>Explore Cyber Threats</h2>
-                    <p>Learn how common digital threats operate so you can recognize warning signs early.</p>
+                    <h2 class="mb-2">Explore Cyber Threats</h2>
+                    <p class="mb-0">Learn how common digital threats operate so you can recognize warning signs early.</p>
                 </div>
 
-                <div class="threat-grid">
-                    <article class="threat-card">
-                        <div class="card-top">
-                            <span class="card-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                                </svg>
-                            </span>
-                            <span class="card-badge">Social Engineering</span>
-                        </div>
-                        <h3>Phishing</h3>
-                        <p>Learn how attackers use fraudulent messages and look-alike pages to steal sensitive information.</p>
-                        <ul class="card-points">
-                            <li>Inspect sender addresses closely</li>
-                            <li>Verify urgent requests separately</li>
-                        </ul>
-                    </article>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    <div class="col">
+                        <article class="card h-100 threat-card">
+                            <div class="card-body p-4 d-flex flex-column">
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                                    <span class="card-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                        </svg>
+                                    </span>
+                                    <span class="card-badge">Social Engineering</span>
+                                </div>
+                                <h3 class="h5 mb-2">Phishing</h3>
+                                <p class="mb-3">Learn how attackers use fraudulent messages and look-alike pages to steal sensitive information.</p>
+                                <ul class="card-points mt-auto mb-0 pt-3">
+                                    <li>Inspect sender addresses closely</li>
+                                    <li>Verify urgent requests separately</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
 
-                    <article class="threat-card">
-                        <div class="card-top">
-                            <span class="card-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="m8 2 1.88 1.88"></path>
-                                    <path d="M14.12 3.88 16 2"></path>
-                                    <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"></path>
-                                    <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"></path>
-                                    <path d="M12 20v-9"></path>
-                                </svg>
-                            </span>
-                            <span class="card-badge">Software Risk</span>
-                        </div>
-                        <h3>Malware</h3>
-                        <p>Understand malicious software—including viruses, trojans, and spyware—and how it affects computers.</p>
-                        <ul class="card-points">
-                            <li>Download only from trusted sources</li>
-                            <li>Keep operating systems updated</li>
-                        </ul>
-                    </article>
+                    <div class="col">
+                        <article class="card h-100 threat-card">
+                            <div class="card-body p-4 d-flex flex-column">
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                                    <span class="card-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m8 2 1.88 1.88"></path>
+                                            <path d="M14.12 3.88 16 2"></path>
+                                            <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"></path>
+                                            <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"></path>
+                                            <path d="M12 20v-9"></path>
+                                        </svg>
+                                    </span>
+                                    <span class="card-badge">Software Risk</span>
+                                </div>
+                                <h3 class="h5 mb-2">Malware</h3>
+                                <p class="mb-3">Understand malicious software—including viruses, trojans, and spyware—and how it affects computers.</p>
+                                <ul class="card-points mt-auto mb-0 pt-3">
+                                    <li>Download only from trusted sources</li>
+                                    <li>Keep operating systems updated</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
 
-                    <article class="threat-card">
-                        <div class="card-top">
-                            <span class="card-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                                </svg>
-                            </span>
-                            <span class="card-badge">File Extortion</span>
-                        </div>
-                        <h3>Ransomware</h3>
-                        <p>Learn how ransomware can lock files or encrypt systems and demand payment for recovery.</p>
-                        <ul class="card-points">
-                            <li>Keep regular offline backups</li>
-                            <li>Limit unnecessary access rights</li>
-                        </ul>
-                    </article>
+                    <div class="col">
+                        <article class="card h-100 threat-card">
+                            <div class="card-body p-4 d-flex flex-column">
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                                    <span class="card-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                        </svg>
+                                    </span>
+                                    <span class="card-badge">File Extortion</span>
+                                </div>
+                                <h3 class="h5 mb-2">Ransomware</h3>
+                                <p class="mb-3">Learn how ransomware can lock files or encrypt systems and demand payment for recovery.</p>
+                                <ul class="card-points mt-auto mb-0 pt-3">
+                                    <li>Keep regular offline backups</li>
+                                    <li>Limit unnecessary access rights</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="intel-feed" class="section feed-section">
-            <div class="container">
-                <div class="feed-header">
-                    <div class="section-header">
+        <section id="intel-feed" class="section feed-section py-5">
+            <div class="container py-lg-2">
+                <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+                    <div class="section-header mb-0">
                         <span class="section-tag">Live Headlines</span>
-                        <h2>Cyber Intelligence Feed</h2>
-                        <p>Latest public cybersecurity headlines from verified external sources to support awareness and learning.</p>
+                        <h2 class="mb-2">Cyber Intelligence Feed</h2>
+                        <p class="mb-0">Latest public cybersecurity headlines from verified external sources to support awareness and learning.</p>
                     </div>
-                    <button type="button" id="refresh-feed-btn" class="btn btn-refresh">Refresh Updates</button>
+                    <button type="button" id="refresh-feed-btn" class="btn btn-refresh px-4 py-2">Refresh Updates</button>
                 </div>
 
-                <p id="feed-status" class="feed-status" role="status" aria-live="polite">
+                <p id="feed-status" class="feed-status mb-4" role="status" aria-live="polite">
                     Loading latest cybersecurity headlines...
                 </p>
 
-                <div id="feed-grid" class="feed-grid" aria-label="Cybersecurity news headlines"></div>
+                <div id="feed-grid" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" aria-label="Cybersecurity news headlines"></div>
 
-                <p class="feed-attribution">
+                <p class="feed-attribution mt-4 mb-0">
                     Headlines provided by
                     <a href="https://www.chyp.ai" target="_blank" rel="noopener noreferrer">ORBIT by Cloudy_Day (chyp.ai)</a>.
                     Full articles are hosted by their original publishers.
@@ -192,134 +207,161 @@
             </div>
         </section>
 
-        <section id="resources" class="section awareness-section">
-            <div class="container">
-                <div class="section-header">
+        <section id="resources" class="section awareness-section py-5">
+            <div class="container py-lg-2">
+                <div class="section-header mb-4">
                     <span class="section-tag">Daily Habits</span>
-                    <h2>Security Awareness</h2>
-                    <p>Use strong passwords, enable multi-factor authentication, and avoid suspicious links.</p>
+                    <h2 class="mb-2">Security Awareness</h2>
+                    <p class="mb-0">Use strong passwords, enable multi-factor authentication, and avoid suspicious links.</p>
                 </div>
 
-                <div class="awareness-grid">
-                    <article class="awareness-card">
-                        <h3>Strong Passwords</h3>
-                        <p>Use unique, long passphrases for every account and manage them with a trusted password manager.</p>
-                    </article>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    <div class="col">
+                        <article class="card h-100 awareness-card">
+                            <div class="card-body p-4">
+                                <h3 class="h5 mb-2">Strong Passwords</h3>
+                                <p class="mb-0">Use unique, long passphrases for every account and manage them with a trusted password manager.</p>
+                            </div>
+                        </article>
+                    </div>
 
-                    <article class="awareness-card">
-                        <h3>Multi-Factor Authentication</h3>
-                        <p>Add an extra verification step so a compromised password alone cannot unlock your account.</p>
-                    </article>
+                    <div class="col">
+                        <article class="card h-100 awareness-card">
+                            <div class="card-body p-4">
+                                <h3 class="h5 mb-2">Multi-Factor Authentication</h3>
+                                <p class="mb-0">Add an extra verification step so a compromised password alone cannot unlock your account.</p>
+                            </div>
+                        </article>
+                    </div>
 
-                    <article class="awareness-card">
-                        <h3>Safe Browsing Habits</h3>
-                        <p>Pause before opening unexpected attachments and double-check website URLs before signing in.</p>
-                    </article>
+                    <div class="col">
+                        <article class="card h-100 awareness-card">
+                            <div class="card-body p-4">
+                                <h3 class="h5 mb-2">Safe Browsing Habits</h3>
+                                <p class="mb-0">Pause before opening unexpected attachments and double-check website URLs before signing in.</p>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="contact" class="section contact-section">
-            <div class="container">
-                <div class="contact-card">
-                    <div class="contact-info">
-                        <div class="contact-copy">
-                            <span class="section-tag section-tag-dark">Get in Touch</span>
-                            <h2>Contact Us</h2>
-                            <p>Have questions about CyberScope or ideas for new security awareness topics? Fill out the form to validate your message details.</p>
-                        </div>
-                        <div class="contact-details">
-                            <div class="contact-row">
-                                <span class="contact-label">Email</span>
-                                <a href="mailto:hello@cyberscope.edu">hello@cyberscope.edu</a>
-                            </div>
-                            <div class="contact-row">
-                                <span class="contact-label">Platform Focus</span>
-                                <span>Educational Cybersecurity Awareness</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="contact-form-panel">
-                        <form id="contact-form" class="contact-form" novalidate>
-                            <div class="form-group">
-                                <label for="contact-name">Full Name</label>
-                                <input
-                                    type="text"
-                                    id="contact-name"
-                                    name="name"
-                                    placeholder="Enter your full name"
-                                    autocomplete="name"
-                                    aria-describedby="name-error"
-                                    required
-                                >
-                                <p id="name-error" class="field-error" aria-live="polite"></p>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="contact-email">Email Address</label>
-                                <input
-                                    type="email"
-                                    id="contact-email"
-                                    name="email"
-                                    placeholder="you@example.com"
-                                    autocomplete="email"
-                                    aria-describedby="email-error"
-                                    required
-                                >
-                                <p id="email-error" class="field-error" aria-live="polite"></p>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="contact-subject">Subject</label>
-                                <select
-                                    id="contact-subject"
-                                    name="subject"
-                                    aria-describedby="subject-error"
-                                    required
-                                >
-                                    <option value="">Select a subject</option>
-                                    <option value="General Enquiry">General Enquiry</option>
-                                    <option value="Cybersecurity Awareness">Cybersecurity Awareness</option>
-                                    <option value="Technical Question">Technical Question</option>
-                                    <option value="Feedback">Feedback</option>
-                                </select>
-                                <p id="subject-error" class="field-error" aria-live="polite"></p>
-                            </div>
-
-                            <div class="form-group">
-                                <div class="label-row">
-                                    <label for="contact-message">Message</label>
-                                    <span id="message-counter" class="char-counter" aria-live="polite">0 characters (min. 10)</span>
+        <section id="contact" class="section contact-section py-5">
+            <div class="container py-lg-2">
+                <div class="contact-card p-4 p-lg-5 rounded-4">
+                    <div class="row g-4 align-items-start">
+                        <div class="col-lg-5">
+                            <div class="contact-info d-flex flex-column gap-4">
+                                <div class="contact-copy">
+                                    <span class="section-tag section-tag-dark">Get in Touch</span>
+                                    <h2 class="mb-2">Contact Us</h2>
+                                    <p class="mb-0">Have questions about CyberScope or ideas for new security awareness topics? Fill out the form to validate your message details.</p>
                                 </div>
-                                <textarea
-                                    id="contact-message"
-                                    name="message"
-                                    rows="4"
-                                    placeholder="Write your message here (at least 10 characters)..."
-                                    aria-describedby="message-counter message-error"
-                                    required
-                                ></textarea>
-                                <p id="message-error" class="field-error" aria-live="polite"></p>
+                                <div class="contact-details p-3 rounded-3 d-flex flex-column gap-3">
+                                    <div class="contact-row">
+                                        <span class="contact-label">Email</span>
+                                        <a href="mailto:hello@cyberscope.edu">hello@cyberscope.edu</a>
+                                    </div>
+                                    <div class="contact-row">
+                                        <span class="contact-label">Platform Focus</span>
+                                        <span>Educational Cybersecurity Awareness</span>
+                                    </div>
+                                </div>
                             </div>
+                        </div>
 
-                            <button type="submit" class="btn btn-submit">Send Message</button>
+                        <div class="col-lg-7">
+                            <div class="card contact-form-panel rounded-4">
+                                <div class="card-body p-4">
+                                    <form id="contact-form" class="contact-form" novalidate>
+                                        <div class="mb-3">
+                                            <label for="contact-name" class="form-label">Full Name</label>
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                id="contact-name"
+                                                name="name"
+                                                placeholder="Enter your full name"
+                                                autocomplete="name"
+                                                aria-describedby="name-error"
+                                                required
+                                            >
+                                            <p id="name-error" class="field-error mt-1 mb-0" aria-live="polite"></p>
+                                        </div>
 
-                            <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
-                        </form>
+                                        <div class="mb-3">
+                                            <label for="contact-email" class="form-label">Email Address</label>
+                                            <input
+                                                type="email"
+                                                class="form-control"
+                                                id="contact-email"
+                                                name="email"
+                                                placeholder="you@example.com"
+                                                autocomplete="email"
+                                                aria-describedby="email-error"
+                                                required
+                                            >
+                                            <p id="email-error" class="field-error mt-1 mb-0" aria-live="polite"></p>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="contact-subject" class="form-label">Subject</label>
+                                            <select
+                                                class="form-select"
+                                                id="contact-subject"
+                                                name="subject"
+                                                aria-describedby="subject-error"
+                                                required
+                                            >
+                                                <option value="">Select a subject</option>
+                                                <option value="General Enquiry">General Enquiry</option>
+                                                <option value="Cybersecurity Awareness">Cybersecurity Awareness</option>
+                                                <option value="Technical Question">Technical Question</option>
+                                                <option value="Feedback">Feedback</option>
+                                            </select>
+                                            <p id="subject-error" class="field-error mt-1 mb-0" aria-live="polite"></p>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <div class="d-flex align-items-baseline justify-content-between flex-wrap gap-2 mb-1">
+                                                <label for="contact-message" class="form-label mb-0">Message</label>
+                                                <span id="message-counter" class="char-counter" aria-live="polite">0 characters (min. 10)</span>
+                                            </div>
+                                            <textarea
+                                                class="form-control"
+                                                id="contact-message"
+                                                name="message"
+                                                rows="4"
+                                                placeholder="Write your message here (at least 10 characters)..."
+                                                aria-describedby="message-counter message-error"
+                                                required
+                                            ></textarea>
+                                            <p id="message-error" class="field-error mt-1 mb-0" aria-live="polite"></p>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-submit w-100 py-2">Send Message</button>
+
+                                        <p id="form-feedback" class="form-feedback mt-3 mb-0" role="status" aria-live="polite"></p>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <p>&copy; 2026 CyberScope. Educational Cybersecurity Platform.</p>
-            <p class="footer-tagline">See threats. Understand risks. Stay ahead.</p>
+    <footer class="site-footer py-4">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 text-center text-md-start">
+                <p class="mb-0">&copy; 2026 CyberScope. Educational Cybersecurity Platform.</p>
+                <p class="footer-tagline mb-0">See threats. Understand risks. Stay ahead.</p>
+            </div>
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
     <script src="script.js"></script>
 </body>
 </html>

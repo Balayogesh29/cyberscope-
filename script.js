@@ -9,7 +9,7 @@ const themeToggleBtn = document.getElementById("theme-toggle");
 const exploreThreatsBtn = document.getElementById("explore-threats-btn");
 const learnSecurityBtn = document.getElementById("learn-security-btn");
 const threatsSection = document.getElementById("threats");
-const navToggle = document.querySelector(".nav-toggle");
+const navToggle = document.querySelector(".navbar-toggler");
 const primaryNav = document.querySelector("#primary-nav");
 
 const feedGrid = document.getElementById("feed-grid");
@@ -21,6 +21,7 @@ let isFetchingFeed = false;
 if (themeToggleBtn) {
     themeToggleBtn.addEventListener("click", () => {
         const isDarkTheme = document.body.classList.toggle("dark-theme");
+        document.documentElement.setAttribute("data-bs-theme", isDarkTheme ? "dark" : "light");
         themeToggleBtn.textContent = isDarkTheme
             ? "Switch to Light Mode"
             : "Switch to Dark Mode";
@@ -43,21 +44,23 @@ if (learnSecurityBtn) {
 
 if (navToggle && primaryNav) {
     const closeMenu = () => {
-        primaryNav.classList.remove("is-open");
-        navToggle.setAttribute("aria-expanded", "false");
+        if (!primaryNav.classList.contains("show")) {
+            return;
+        }
+        if (window.bootstrap && typeof window.bootstrap.Collapse === "function") {
+            window.bootstrap.Collapse.getOrCreateInstance(primaryNav).hide();
+        } else {
+            primaryNav.classList.remove("show");
+            navToggle.setAttribute("aria-expanded", "false");
+        }
     };
-
-    navToggle.addEventListener("click", () => {
-        const isOpen = primaryNav.classList.toggle("is-open");
-        navToggle.setAttribute("aria-expanded", String(isOpen));
-    });
 
     primaryNav.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", closeMenu);
     });
 
     document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && primaryNav.classList.contains("is-open")) {
+        if (event.key === "Escape" && primaryNav.classList.contains("show")) {
             closeMenu();
             navToggle.focus();
         }
@@ -88,13 +91,19 @@ function setFeedStatus(message, stateClass = "") {
 }
 
 function createFeedCard(article) {
+    const col = document.createElement("div");
+    col.className = "col";
+
     const card = document.createElement("article");
-    card.className = "feed-card";
+    card.className = "card h-100 feed-card";
+
+    const cardBody = document.createElement("div");
+    cardBody.className = "card-body p-4 d-flex flex-column justify-content-between gap-3";
 
     const content = document.createElement("div");
 
     const meta = document.createElement("div");
-    meta.className = "feed-card-meta";
+    meta.className = "d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2";
 
     const categoryBadge = document.createElement("span");
     categoryBadge.className = "feed-category";
@@ -114,7 +123,7 @@ function createFeedCard(article) {
     meta.appendChild(sourceLabel);
 
     const title = document.createElement("h3");
-    title.className = "feed-title";
+    title.className = "feed-title mb-0";
     const titleText = typeof article?.title === "string" && article.title.trim()
         ? article.title.trim()
         : "Untitled Security Headline";
@@ -122,7 +131,7 @@ function createFeedCard(article) {
 
     content.appendChild(meta);
     content.appendChild(title);
-    card.appendChild(content);
+    cardBody.appendChild(content);
 
     const safeUrl = getSafeHttpsUrl(article?.url);
     if (safeUrl) {
@@ -132,15 +141,17 @@ function createFeedCard(article) {
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.textContent = "Read Article \u2192";
-        card.appendChild(link);
+        cardBody.appendChild(link);
     } else {
         const unavailable = document.createElement("span");
         unavailable.className = "feed-link-unavailable";
         unavailable.textContent = "Original article link unavailable";
-        card.appendChild(unavailable);
+        cardBody.appendChild(unavailable);
     }
 
-    return card;
+    card.appendChild(cardBody);
+    col.appendChild(card);
+    return col;
 }
 
 function renderFeedArticles(articles) {

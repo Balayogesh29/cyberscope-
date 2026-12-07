@@ -1,0 +1,647 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// Header & Bootstrap Navbar Overrides
+.site-header {
+    background-color: var(--navy-950);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    .navbar-brand.brand {
+        color: var(--white);
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+
+        &:hover,
+        &:focus {
+            color: var(--white);
+        }
+    }
+
+    .brand-icon {
+        width: 26px;
+        height: 26px;
+        color: var(--lime-400);
+        flex-shrink: 0;
+    }
+
+    .nav-link {
+        color: v.$nav-link-color;
+        font-weight: 500;
+        padding: 0.5rem 0.85rem;
+        border-radius: v.$radius-sm;
+        transition: color v.$transition-fast, background-color v.$transition-fast;
+
+        &:hover,
+        &:focus {
+            color: var(--lime-400);
+            background-color: rgba(255, 255, 255, 0.07);
+        }
+    }
+
+    .navbar-toggler {
+        border-color: rgba(255, 255, 255, 0.26);
+        border-radius: v.$radius-sm;
+        padding: 0.45rem 0.65rem;
+
+        &:focus {
+            box-shadow: none;
+        }
+    }
+}
+
+.theme-toggle {
+    @include m.bootstrap-button-variant(
+        rgba(163, 230, 53, 0.12),
+        var(--lime-400),
+        rgba(163, 230, 53, 0.55),
+        rgba(163, 230, 53, 0.22),
+        var(--lime-400),
+        var(--lime-400),
+        rgba(163, 230, 53, 0.25),
+        var(--lime-400),
+        var(--lime-400)
+    );
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: v.$radius-sm;
+    white-space: nowrap;
+    transition:
+        background-color v.$transition-theme,
+        color v.$transition-theme,
+        border-color v.$transition-theme,
+        transform v.$transition-fast;
+
+    &:hover {
+        transform: translateY(-1px);
+    }
+
+    body.dark-theme & {
+        @include m.bootstrap-button-variant(
+            var(--lime-400),
+            var(--navy-950),
+            var(--lime-400),
+            var(--lime-300),
+            var(--navy-950),
+            var(--lime-300)
+        );
+    }
+}
+
+// Shared Interactive Buttons
+.btn-primary,
+.btn-secondary,
+.btn-refresh,
+.btn-submit {
+    font-weight: 600;
+    border-radius: v.$radius-sm;
+    transition:
+        transform v.$transition-fast,
+        background-color v.$transition-fast,
+        border-color v.$transition-fast,
+        color v.$transition-fast;
+}
+
+.btn-primary {
+    @include m.bootstrap-button-variant(
+        var(--lime-400),
+        var(--navy-950),
+        var(--lime-400),
+        var(--lime-300),
+        var(--navy-950),
+        var(--lime-300)
+    );
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+}
+
+.btn-secondary {
+    @include m.bootstrap-button-variant(
+        rgba(255, 255, 255, 0.06),
+        var(--white),
+        rgba(255, 255, 255, 0.24),
+        rgba(255, 255, 255, 0.14),
+        var(--white),
+        var(--lime-400),
+        rgba(255, 255, 255, 0.16),
+        var(--white),
+        var(--lime-400)
+    );
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+}
+
+// Hero Section
+.hero {
+    background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+    color: var(--white);
+
+    &-tagline {
+        color: var(--lime-400);
+        font-weight: 600;
+        font-size: 0.9rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    h1 {
+        font-size: v.$font-size-hero;
+        line-height: 1.15;
+        font-weight: 700;
+        color: var(--white);
+    }
+
+    &-description {
+        color: v.$text-slate-light;
+        font-size: 1.08rem;
+        max-width: 58ch;
+    }
+
+    &-panel {
+        background-color: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+}
+
+.panel-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: v.$text-label-dark;
+}
+
+.module-item {
+    padding: 14px;
+    border-radius: v.$radius-md;
+    background-color: rgba(11, 19, 32, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--white);
+    text-decoration: none;
+    transition:
+        border-color v.$transition-fast,
+        background-color v.$transition-fast,
+        transform v.$transition-fast;
+
+    &:hover {
+        border-color: var(--lime-400);
+        background-color: rgba(11, 19, 32, 0.85);
+        color: var(--white);
+        transform: translateX(4px);
+    }
+
+    strong {
+        display: block;
+        font-size: 1rem;
+        margin-bottom: 2px;
+    }
+
+    span:last-child {
+        display: block;
+        font-size: 0.9rem;
+        color: v.$text-slate-light;
+    }
+}
+
+.module-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    border-radius: v.$radius-sm;
+    background-color: rgba(163, 230, 53, 0.14);
+    color: var(--lime-400);
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+// Shared Section Typography
+.section {
+    @include m.theme-transition(background-color, color);
+}
+
+.section-header {
+    max-width: 660px;
+
+    h2 {
+        font-size: v.$font-size-section;
+        line-height: 1.2;
+        font-weight: 700;
+    }
+
+    p {
+        color: var(--text-secondary);
+    }
+}
+
+.section-tag {
+    @include m.pill-badge(var(--tag-bg), var(--tag-text), 4px 12px);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+    @include m.theme-transition(background-color, color);
+
+    &.section-tag-dark {
+        color: var(--lime-400);
+        background-color: rgba(163, 230, 53, 0.14);
+    }
+}
+
+// Bootstrap Card Theme Overrides (Threats, Feed, Awareness)
+.threat-card,
+.feed-card,
+.awareness-card {
+    @include m.card-surface();
+}
+
+.threat-card {
+    border-top: 4px solid var(--card-top-accent);
+
+    &:hover {
+        border-top-color: var(--lime-400);
+
+        body.dark-theme & {
+            border-top-color: var(--lime-300);
+        }
+    }
+}
+
+.threat-card,
+.awareness-card {
+    h3 {
+        font-weight: 700;
+        color: var(--heading-card);
+        @include m.theme-transition(color);
+    }
+
+    p {
+        color: var(--text-secondary);
+        @include m.theme-transition(color);
+    }
+}
+
+.card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: v.$radius-md;
+    background-color: var(--navy-900);
+    color: var(--lime-400);
+    border: 1px solid transparent;
+    flex-shrink: 0;
+    @include m.theme-transition(background-color, border-color);
+
+    body.dark-theme & {
+        background-color: var(--navy-950);
+        border-color: var(--border-light);
+    }
+
+    svg {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+.card-badge {
+    @include m.pill-badge(var(--surface-badge), var(--text-secondary), 4px 10px, 600);
+    font-size: 0.78rem;
+    border: 1px solid var(--border-light);
+    @include m.theme-transition(background-color, color, border-color);
+}
+
+.card-points {
+    padding-left: 1.15rem;
+    border-top: 1px solid var(--border-light);
+    color: var(--text-primary);
+    font-size: 0.92rem;
+    @include m.theme-transition(color, border-color);
+
+    li + li {
+        margin-top: 6px;
+    }
+}
+
+// Cyber Intelligence Feed Section
+.feed-section {
+    background-color: var(--bg-feed);
+}
+
+.btn-refresh {
+    @include m.bootstrap-button-variant(
+        var(--navy-900),
+        var(--white),
+        var(--navy-900),
+        var(--navy-800),
+        var(--white),
+        var(--lime-400)
+    );
+
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+    }
+
+    &:disabled {
+        opacity: 0.7;
+        cursor: wait;
+        transform: none;
+    }
+
+    body.dark-theme & {
+        @include m.bootstrap-button-variant(
+            var(--lime-400),
+            var(--navy-950),
+            var(--lime-400),
+            var(--lime-300),
+            var(--navy-950),
+            var(--lime-300)
+        );
+    }
+}
+
+.feed-status {
+    padding: 14px 18px;
+    border-radius: v.$radius-md;
+    background-color: var(--status-bg);
+    border: 1px solid var(--status-border);
+    color: var(--text-secondary);
+    font-weight: 500;
+    @include m.theme-transition(background-color, color, border-color);
+
+    &.is-loading {
+        border-left: 4px solid var(--lime-400);
+    }
+
+    &.is-error {
+        background-color: var(--status-error-bg);
+        border-color: var(--status-error-border);
+        color: var(--status-error-text);
+    }
+}
+
+.feed-card:hover {
+    border-color: var(--lime-400);
+}
+
+.feed-category {
+    @include m.pill-badge(var(--tag-bg), var(--tag-text));
+    font-size: 0.76rem;
+    text-transform: capitalize;
+    @include m.theme-transition(background-color, color);
+}
+
+.feed-source {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    @include m.theme-transition(color);
+}
+
+.feed-title {
+    font-size: 1.12rem;
+    line-height: 1.4;
+    font-weight: 700;
+    color: var(--heading-card);
+    overflow-wrap: anywhere;
+    @include m.theme-transition(color);
+}
+
+.feed-link {
+    align-self: flex-start;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--feed-link-color);
+    text-decoration: none;
+    @include m.theme-transition(color);
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+.feed-link-unavailable {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+.feed-attribution {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    @include m.theme-transition(color);
+
+    a {
+        color: var(--feed-link-color);
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+// Security Awareness Section
+.awareness-section {
+    background-color: var(--bg-muted);
+}
+
+// Contact Section & Form
+.contact-section {
+    background-color: var(--bg-contact);
+}
+
+.contact-card {
+    background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 100%);
+    color: var(--white);
+    border: 1px solid transparent;
+    box-shadow: var(--shadow-md);
+    @include m.theme-transition(background-color, border-color);
+
+    body.dark-theme & {
+        background: var(--surface-card);
+        border-color: var(--border-light);
+    }
+}
+
+.contact-copy {
+    h2 {
+        font-size: v.$font-size-section;
+        line-height: 1.2;
+        font-weight: 700;
+    }
+
+    p {
+        color: v.$text-slate-light;
+        max-width: 54ch;
+    }
+}
+
+.contact-details {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.contact-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    a {
+        color: var(--lime-400);
+        font-weight: 600;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+.contact-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: v.$text-label-dark;
+}
+
+.contact-form-panel {
+    --bs-card-bg: var(--form-panel-bg);
+    --bs-card-color: var(--text-primary);
+    --bs-card-border-color: var(--border-light);
+    @include m.theme-transition(background-color, color, border-color);
+}
+
+.contact-form {
+    .form-label {
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--heading-card);
+        @include m.theme-transition(color);
+    }
+
+    .form-control,
+    .form-select {
+        padding: 0.68rem 0.88rem;
+        border-radius: v.$radius-md;
+        border: 1.5px solid var(--input-border);
+        background-color: var(--input-bg);
+        color: var(--input-text);
+        font-size: 0.98rem;
+        transition:
+            border-color v.$transition-fast,
+            background-color v.$transition-theme,
+            color v.$transition-theme;
+
+        &::placeholder {
+            color: var(--input-placeholder);
+        }
+
+        &:hover {
+            border-color: var(--input-hover-border);
+        }
+
+        &:focus {
+            background-color: var(--input-bg);
+            color: var(--input-text);
+            border-color: var(--input-focus-border);
+            box-shadow: none;
+        }
+
+        &.is-invalid {
+            border-color: var(--error-border);
+            background-color: var(--error-bg);
+            box-shadow: none;
+        }
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 112px;
+    }
+}
+
+.char-counter {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    @include m.theme-transition(color);
+
+    &.is-ready {
+        color: var(--tag-text);
+        font-weight: 600;
+    }
+}
+
+.field-error {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--error-text);
+
+    &:empty {
+        display: none;
+    }
+}
+
+.btn-submit {
+    @include m.bootstrap-button-variant(
+        var(--lime-400),
+        var(--navy-950),
+        var(--lime-400),
+        var(--lime-300),
+        var(--navy-950),
+        var(--lime-300)
+    );
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+}
+
+.form-feedback {
+    padding: 12px 14px;
+    border-radius: v.$radius-md;
+    font-size: 0.92rem;
+    font-weight: 500;
+    @include m.theme-transition(background-color, color, border-color);
+
+    &:empty {
+        display: none;
+    }
+
+    &.is-success {
+        background-color: var(--success-bg);
+        color: var(--success-text);
+        border: 1px solid var(--success-border);
+    }
+
+    &.is-error {
+        background-color: var(--error-bg);
+        color: var(--error-text);
+        border: 1px solid var(--error-border);
+    }
+}
+
+// Footer
+.site-footer {
+    background-color: var(--navy-950);
+    color: v.$text-slate-light;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    p {
+        font-size: 0.92rem;
+    }
+
+    .footer-tagline {
+        color: var(--lime-400);
+        font-weight: 600;
+    }
+}

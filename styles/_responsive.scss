@@ -1,0 +1,80 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// Tablet Breakpoint Adjustments
+@include m.respond-max(v.$bp-tablet) {
+    .hero h1 {
+        font-size: v.$font-size-hero-tablet;
+    }
+}
+
+// Collapsed Navbar Breakpoint
+@include m.respond-max(v.$bp-mobile-nav) {
+    .site-header .navbar-collapse {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+}
+
+// Mobile Breakpoint Adjustments
+@include m.respond-max(v.$bp-mobile) {
+    .theme-toggle {
+        font-size: 0.8rem;
+        padding: 0.42rem 0.65rem;
+    }
+
+    .hero h1 {
+        font-size: v.$font-size-hero-mobile;
+    }
+
+    .hero-actions .btn,
+    .btn-refresh {
+        width: 100%;
+    }
+
+    .section-header h2,
+    .contact-copy h2 {
+        font-size: v.$font-size-section-mobile;
+    }
+}
+
+// Respect user motion preferences
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    body,
+    .section,
+    .section-tag,
+    .btn,
+    .theme-toggle,
+    .site-header .nav-link,
+    .module-item,
+    .threat-card,
+    .feed-status,
+    .feed-card,
+    .feed-category,
+    .feed-source,
+    .feed-title,
+    .feed-link,
+    .feed-attribution,
+    .card-icon,
+    .card-badge,
+    .card-points,
+    .awareness-card,
+    .contact-card,
+    .contact-form-panel,
+    .contact-form .form-label,
+    .char-counter,
+    .contact-form .form-control,
+    .contact-form .form-select,
+    .form-feedback,
+    .threat-card h3,
+    .awareness-card h3,
+    .threat-card p,
+    .awareness-card p {
+        transition: none;
+    }
+}

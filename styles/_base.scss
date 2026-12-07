@@ -1,0 +1,134 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+:root {
+    --navy-950: #{v.$navy-950};
+    --navy-900: #{v.$navy-900};
+    --navy-800: #{v.$navy-800};
+    --lime-400: #{v.$lime-400};
+    --lime-300: #{v.$lime-300};
+    --blue-600: #{v.$blue-600};
+    --blue-50: #{v.$blue-50};
+    --white: #{v.$white};
+    --bg-light: #{v.$bg-light};
+    --bg-feed: #{v.$white};
+    --bg-muted: #{v.$bg-muted};
+    --bg-contact: #{v.$white};
+    --surface-card: #{v.$white};
+    --surface-badge: #{v.$bg-light};
+    --card-top-accent: #{v.$navy-900};
+    --tag-bg: #{v.$blue-50};
+    --tag-text: #{v.$blue-600};
+    --feed-link-color: #{v.$blue-700};
+    --status-bg: #{v.$status-bg-light};
+    --status-border: #{v.$border-input-light};
+    --status-error-bg: #{v.$error-bg-light};
+    --status-error-text: #{v.$status-error-text-light};
+    --status-error-border: #{v.$status-error-border-light};
+    --text-primary: #{v.$navy-900};
+    --text-secondary: #{v.$text-slate-dark};
+    --heading-card: #{v.$navy-900};
+    --border-light: #{v.$border-light};
+    --form-panel-bg: #{v.$white};
+    --input-bg: #{v.$input-bg-light};
+    --input-border: #{v.$border-input-light};
+    --input-hover-border: #{v.$text-slate-muted};
+    --input-focus-border: #{v.$blue-600};
+    --input-text: #{v.$navy-900};
+    --input-placeholder: #{v.$text-slate-muted};
+    --error-border: #{v.$error-border-light};
+    --error-bg: #{v.$error-bg-light};
+    --error-text: #{v.$error-text-light};
+    --success-bg: #{v.$success-bg-light};
+    --success-border: #{v.$success-border-light};
+    --success-text: #{v.$success-text-light};
+    --shadow-sm: #{v.$shadow-sm-light};
+    --shadow-md: #{v.$shadow-md-light};
+}
+
+body.dark-theme {
+    --bg-light: #{v.$navy-950};
+    --bg-feed: #{v.$navy-feed-dark};
+    --bg-muted: #{v.$navy-900};
+    --bg-contact: #{v.$navy-950};
+    --surface-card: #{v.$navy-surface};
+    --surface-badge: #{v.$navy-badge};
+    --card-top-accent: #{v.$lime-400};
+    --tag-bg: rgba(163, 230, 53, 0.14);
+    --tag-text: #{v.$lime-400};
+    --feed-link-color: #{v.$lime-400};
+    --status-bg: #{v.$navy-surface};
+    --status-border: #{v.$navy-700};
+    --status-error-bg: #{v.$error-bg-dark};
+    --status-error-text: #{v.$status-error-text-dark};
+    --status-error-border: #{v.$status-error-border-dark};
+    --text-primary: #{v.$text-slate-lighter};
+    --text-secondary: #{v.$text-slate-light};
+    --heading-card: #{v.$text-white-soft};
+    --border-light: #{v.$navy-700};
+    --form-panel-bg: #{v.$navy-950};
+    --input-bg: #{v.$navy-surface};
+    --input-border: #{v.$navy-650};
+    --input-hover-border: #{v.$text-slate-muted};
+    --input-focus-border: #{v.$lime-400};
+    --input-text: #{v.$text-white-soft};
+    --input-placeholder: #{v.$text-label-dark};
+    --error-border: #{v.$error-border-dark};
+    --error-bg: #{v.$error-bg-dark};
+    --error-text: #{v.$error-text-dark};
+    --success-bg: #{v.$success-bg-dark};
+    --success-border: #{v.$success-border-dark};
+    --success-text: #{v.$success-text-dark};
+    --shadow-sm: #{v.$shadow-sm-dark};
+    --shadow-md: #{v.$shadow-md-dark};
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: v.$font-family-sans;
+    background-color: var(--bg-light);
+    color: var(--text-primary);
+    line-height: v.$line-height-base;
+    overflow-x: clip;
+    @include m.theme-transition(background-color, color);
+}
+
+// Accessibility: Skip link and visible keyboard focus outlines
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 1080;
+    background-color: var(--lime-400);
+    color: var(--navy-950);
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: v.$radius-sm;
+    text-decoration: none;
+
+    &:focus {
+        top: 16px;
+    }
+}
+
+:focus-visible {
+    outline: 3px solid var(--blue-600);
+    outline-offset: 3px;
+}
+
+.site-header :focus-visible,
+.hero :focus-visible,
+.contact-info :focus-visible,
+.site-footer :focus-visible,
+body.dark-theme :focus-visible {
+    outline-color: var(--lime-400);
+}
+
+// Keep anchor navigation clear of the sticky navbar
+section[id] {
+    scroll-margin-top: 84px;
+}

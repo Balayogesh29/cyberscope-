@@ -1,0 +1,87 @@
+// Brand and Theme Palette
+$navy-950: #0b1320;
+$navy-900: #101d32;
+$navy-800: #172744;
+$navy-700: #263a5c;
+$navy-650: #2a4068;
+$navy-surface: #16243d;
+$navy-badge: #1e3152;
+$navy-feed-dark: #0e182b;
+
+$lime-400: #a3e635;
+$lime-300: #bef264;
+
+$blue-700: #1d4ed8;
+$blue-600: #2563eb;
+$blue-50: #eff6ff;
+
+$white: #ffffff;
+$bg-light: #f4f7fb;
+$bg-muted: #e8eff7;
+$input-bg-light: #f8fafc;
+$status-bg-light: #f1f5f9;
+$border-light: #dbe3ee;
+$border-input-light: #cbd5e1;
+
+$text-slate-dark: #475569;
+$text-slate-muted: #64748b;
+$text-slate-light: #cbd5e1;
+$text-slate-lighter: #f1f5f9;
+$text-white-soft: #f8fafc;
+$text-label-dark: #94a3b8;
+$nav-link-color: #e2e8f0;
+
+$error-border-light: #dc2626;
+$error-bg-light: #fef2f2;
+$error-text-light: #b91c1c;
+$status-error-text-light: #991b1b;
+$status-error-border-light: #fecaca;
+
+$error-border-dark: #f87171;
+$error-bg-dark: rgba(239, 68, 68, 0.14);
+$error-text-dark: #fca5a5;
+$status-error-text-dark: #fecaca;
+$status-error-border-dark: rgba(248, 113, 113, 0.45);
+
+$success-bg-light: #ecfdf5;
+$success-border-light: #6ee7b7;
+$success-text-light: #065f46;
+
+$success-bg-dark: rgba(163, 230, 53, 0.14);
+$success-border-dark: rgba(163, 230, 53, 0.45);
+$success-text-dark: #d9f99d;
+
+// Typography
+$font-family-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+$line-height-base: 1.6;
+$font-size-hero: 2.75rem;
+$font-size-hero-tablet: 2.2rem;
+$font-size-hero-mobile: 1.85rem;
+$font-size-section: 2rem;
+$font-size-section-mobile: 1.55rem;
+
+// Spacing & Radius
+$space-xs: 0.5rem;
+$space-sm: 0.75rem;
+$space-md: 1rem;
+$space-lg: 1.5rem;
+$space-xl: 2rem;
+
+$radius-sm: 8px;
+$radius-md: 10px;
+$radius-lg: 14px;
+$radius-pill: 999px;
+
+// Shadows & Transitions
+$shadow-sm-light: 0 4px 16px rgba(11, 19, 32, 0.06);
+$shadow-md-light: 0 12px 28px rgba(11, 19, 32, 0.12);
+$shadow-sm-dark: 0 4px 16px rgba(0, 0, 0, 0.28);
+$shadow-md-dark: 0 12px 28px rgba(0, 0, 0, 0.4);
+
+$transition-fast: 0.2s ease;
+$transition-theme: 0.3s ease;
+
+// Responsive Breakpoints
+$bp-tablet: 900px;
+$bp-mobile-nav: 767.98px;
+$bp-mobile: 600px;

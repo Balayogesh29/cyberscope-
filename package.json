@@ -1,0 +1,25 @@
+{
+  "name": "cyberscope",
+  "version": "1.0.0",
+  "description": "CyberScope - Educational Cybersecurity Intelligence Dashboard",
+  "main": "script.js",
+  "scripts": {
+    "sass": "sass --watch styles/styles.scss:style.css",
+    "build:css": "sass styles/styles.scss style.css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Balayogesh29/cyberscope-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Balayogesh29/cyberscope-/issues"
+  },
+  "homepage": "https://github.com/Balayogesh29/cyberscope-#readme",
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}

@@ -1,0 +1,60 @@
+@use 'sass:list';
+@use 'variables' as v;
+
+// Responsive media query helper
+@mixin respond-max($breakpoint) {
+    @media (max-width: $breakpoint) {
+        @content;
+    }
+}
+
+// Smooth transition helper for themeable properties
+@mixin theme-transition($properties...) {
+    $transitions: ();
+    @each $prop in $properties {
+        $transitions: list.append($transitions, #{$prop} v.$transition-theme, comma);
+    }
+    transition: $transitions;
+}
+
+// Shared Bootstrap button CSS variable overrides
+@mixin bootstrap-button-variant($bg, $color, $border, $hover-bg, $hover-color, $hover-border, $active-bg: $hover-bg, $active-color: $hover-color, $active-border: $hover-border) {
+    --bs-btn-bg: #{$bg};
+    --bs-btn-color: #{$color};
+    --bs-btn-border-color: #{$border};
+    --bs-btn-hover-bg: #{$hover-bg};
+    --bs-btn-hover-color: #{$hover-color};
+    --bs-btn-hover-border-color: #{$hover-border};
+    --bs-btn-active-bg: #{$active-bg};
+    --bs-btn-active-color: #{$active-color};
+    --bs-btn-active-border-color: #{$active-border};
+}
+
+// Shared card surface and hover elevation
+@mixin card-surface($radius: v.$radius-lg) {
+    --bs-card-bg: var(--surface-card);
+    --bs-card-color: var(--text-primary);
+    --bs-card-border-color: var(--border-light);
+    --bs-card-border-radius: #{$radius};
+    box-shadow: var(--shadow-sm);
+    transition:
+        transform v.$transition-fast,
+        box-shadow v.$transition-fast,
+        background-color v.$transition-theme,
+        border-color v.$transition-theme;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+    }
+}
+
+// Shared rounded pill badge styling
+@mixin pill-badge($bg, $color, $padding: 4px 10px, $weight: 700) {
+    display: inline-block;
+    padding: $padding;
+    border-radius: v.$radius-pill;
+    background-color: $bg;
+    color: $color;
+    font-weight: $weight;
+}
